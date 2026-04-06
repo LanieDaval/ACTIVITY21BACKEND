@@ -1,0 +1,17 @@
+{
+    "name": "lhanz-software-api",
+    "description": "Slim PHP API for LHANZ Software Shop with authentication and email verification",
+    "version": "1.0.0",
+    "require": {
+        "php": ">=7.4.0",
+        "slim/slim": "^4.0",
+        "slim/psr7": "^1.5",
+        "firebase/php-jwt": "^6.0",
+        "phpmailer/phpmailer": "^6.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}

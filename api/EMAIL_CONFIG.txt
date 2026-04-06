@@ -1,0 +1,28 @@
+<?php
+// MANUAL EMAIL CONFIGURATION & TESTING
+
+// To enable email sending, configure these settings:
+// 1. Enable "Less secure app access" in Gmail (not recommended for production)
+// 2. Or use an App Password (recommended):
+//    - Go to myaccount.google.com/security
+//    - Enable 2-Step Verification
+//    - Create an App Password for "Mail" and "Windows Computer"
+//    - Use this 16-character password in EMAIL_PASS
+
+// For testing WITHOUT email, use this endpoint:
+// POST /api/manual-verify-email
+// Body: { "token": "verification_token", "userId": 1 }
+
+// Current email configuration status:
+echo "Email Configuration Status:\n";
+echo "==========================\n\n";
+
+echo "EMAIL_FROM: " . (defined('EMAIL_FROM') ? EMAIL_FROM : 'NOT SET') . "\n";
+echo "EMAIL_USER: " . (defined('EMAIL_USER') ? EMAIL_USER : 'NOT SET') . "\n";
+echo "SMTP_HOST: " . (defined('SMTP_HOST') ? SMTP_HOST : 'NOT SET') . "\n";
+echo "\nEmail sending is configured via PHP mail() function.\n";
+echo "For Gmail SMTP, you need to:\n";
+echo "1. Allow 'Less secure apps' OR\n";
+echo "2. Use an 'App Password' (16 characters)\n";
+echo "\nTo test email functionality:\n";
+echo "POST to /api/test-email with: {\"email\": \"your@email.com\"}\n";
